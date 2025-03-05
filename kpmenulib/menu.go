@@ -3,7 +3,6 @@ package kpmenulib
 import (
 	"fmt"
 	"log"
-	"os"
 	"sync"
 	"time"
 )
@@ -11,7 +10,6 @@ import (
 // Menu is the main structure of kpmenu
 type Menu struct {
 	CacheStart    time.Time       // Cache start time
-	CliArguments  []string        // Arguments of kpmenu
 	Configuration *Configuration  // Configuration of kpmenu
 	Database      *Database       // Database
 	WaitGroup     *sync.WaitGroup // WaitGroup used for goroutines
@@ -25,7 +23,6 @@ func NewMenu(config *Configuration) (*Menu, error) {
 	}
 
 	menu := Menu{
-		CliArguments:  os.Args[1:],
 		Configuration: config,
 		Database:      NewDatabase(),
 		WaitGroup:     new(sync.WaitGroup),

@@ -14,7 +14,7 @@ import (
 )
 
 // Version is the version of kpmenu
-const Version = "1.5.0"
+const Version = "2.0.0"
 
 func main() {
 	cc := initializeFlags()
